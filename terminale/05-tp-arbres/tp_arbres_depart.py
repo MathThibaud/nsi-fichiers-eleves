@@ -26,7 +26,7 @@ def taille(a):
 
 def hauteur(a):
     if a is None:
-        return 0
+        return -1
     return 1 + max(hauteur(a.gauche), hauteur(a.droite))
 
 
@@ -172,7 +172,7 @@ Chaque comparaison élimine tout un sous-arbre.
 Si l'arbre est équilibré, sa hauteur reste petite
 et la recherche est très rapide, même parmi un million de valeurs.
 Mais si l'on insère des valeurs déjà triées, l'arbre devient un peigne :
-chaque nœud n'a qu'un fils, la hauteur égale la taille,
+chaque nœud n'a qu'un fils, la hauteur égale presque la taille,
 et chercher devient aussi lent que parcourir une liste.
 Les bases de données utilisent des arbres équilibrés
 pour garder une hauteur petite quoi qu'il arrive."""
@@ -197,7 +197,7 @@ def lancer_tests():
 
     def t_inserer():
         a = exemple()
-        assert a.taille() == 9 and a.hauteur() == 4
+        assert a.taille() == 9 and a.hauteur() == 3
         assert a.inserer(12) is False and a.taille() == 9
         assert taille(a._racine) == 9            # l'attribut _taille est juste
 
@@ -219,13 +219,13 @@ def lancer_tests():
         assert tri_abr([]) == []
 
     def t_mesures():
-        assert hauteur_triee(100) == 100
+        assert hauteur_triee(100) == 99
         h = hauteur_aleatoire(1000)
-        assert 15 <= h <= 30, "hauteur moyenne surprenante : " + str(h)
+        assert 14 <= h <= 29, "hauteur moyenne surprenante : " + str(h)
 
     def t_index():
         idx = indexer(TEXTE)
-        assert idx.nb_mots() == 77
+        assert idx.nb_mots() == 78
         assert idx.lignes("hauteur") == [6, 9, 12]
         assert idx.lignes("arbre") == [1, 6, 8]
         assert idx.lignes("chat") == []
